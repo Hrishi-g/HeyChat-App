@@ -1,0 +1,87 @@
+server:
+  port: ${SERVER_PORT:8081}
+
+spring:
+  application:
+    name: chatApp
+
+  config:
+    import: optional:file:.env[.properties]
+
+  datasource:
+    url: ${DATASOURCE_URL:jdbc:sqlite:chatapp.db}
+    username: ${DATASOURCE_USERNAME:sa}
+    password: ${DATASOURCE_PASS:}
+    driver-class-name: ${DATASOURCE_DRIVER_CLASSNAME:org.sqlite.JDBC}
+    hikari: 
+      maximum-pool-size: 5
+      minimum-idle: 2
+      idle-timeout: 300000
+      max-lifetime: 600000
+      connection-timeout: 20000
+
+  jpa:
+    open-in-view: false
+    show-sql: ${JPA_HIBERNATE_SHOW_SQL:true}
+    generate-ddl: ${JPA_HIBERNATE_GENERATE_DDL:true}
+    hibernate:
+      ddl-auto: ${JPA_HIBERNATE_DDL_AUTO:update}
+    properties:
+      hibernate:
+        dialect: ${JPA_HIBERNATE_DIALECT:org.hibernate.community.dialect.SQLiteDialect}
+
+  mail:
+    host: ${EMAIL_HOST:smtp.gmail.com}
+    port: ${EMAIL_PORT:587}
+    username: ${EMAIL_USERNAME:test@gmail.com}
+    password: ${EMAIL_PASSWORD:secret}
+    from: ${EMAIL_FROM_USERNAME:test@gmail.com}
+    properties:
+      mail.smtp.auth: true
+      mail.smtp.starttls.enable: true
+      mail.smtp.ssl.enable: false
+      mail.debug: false
+
+#  kafka:
+#    bootstrap-servers: ${KAFKA_SERVER_URL:localhost:9092}
+#    admin:
+#      auto-create: false
+
+jwt:
+  secret: ${JWT_SECRET:8f7d9a3k2l1m5feqscvhjmlkjnrgergrgrgwerg455fgfhf3452234wef3rrn6b7c8d9e0f1a2b3c4d}
+
+otp:
+  secret: ${OTP_SECRET:9c8b7a6d5e4f3a2b1c0d9e8f7a6b5c4d3e2f1a0b9c8d7e6f5a4b3c2d1e0f9a8b7c6d5e4f3a2b1c0d}
+
+chat:
+  secret: ${MSG_ENCRYPTION_SECRET:qwdcvbjio234567vhuikmnbhgfdxcvhuikmnhgtrdchrigfuihvghyuijknhgtfc2345678}
+
+msg:
+  api-key: ${MSG_API_KEY:key}
+  device-key: ${MSG_DEVICE_KEY:key}
+
+cors:
+  allowed-origins: ${ALLOWED_CORS_ORIGINS:http://localhost:5173,http://localhost:4000}
+
+cookie:
+  secure: ${COOKIE_SECURE:false}
+
+cloudflare:
+  r2:
+    account-id: ${CLOUDFLARE_R2_ACCOUNT_ID:account}
+    access-key: ${CLOUDFLARE_R2_ACCESS_KEY:key}
+    secret-key: ${CLOUDFLARE_R2_SECRET_KEY:secret}
+    bucket-name: ${CLOUDFLARE_R2_BUCKET_NAME:bucket}
+    public-domain: ${CLOUDFLARE_R2_PUBLIC_DOMAIN:http://localhost}
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+  health:
+    show: always
+
+logging:
+  level:
+    org.springframework.security: INFO
