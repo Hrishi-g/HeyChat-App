@@ -1,0 +1,33 @@
+# Ignore logback-spring.xml (if you want the image to use standard defaults)
+src/main/resources/logback-spring.xml
+
+# Ignore local build outputs & Maven artifacts
+target/
+.mvn/
+mvnw
+mvnw.cmd
+
+# Ignore local environment secrets & database files
+.env
+.env*.local
+*.db
+*.db-wal
+*.db-shm
+
+# Ignore version control and IDE configuration
+.git/
+.github/
+.idea/
+.vscode/
+*.iml
+
+# Ignore local logs
+logs/
+*.log
+
+# Ignore documentation & local orchestration
+README.md
+HELP.md
+docker-compose*.yml
+.docker-compose.yml
+.dockerignore
